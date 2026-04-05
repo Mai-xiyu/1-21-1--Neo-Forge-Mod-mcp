@@ -21,28 +21,20 @@ npm install
 
 ### 2. 生成文档（可选但推荐）
 
-文档生成需要已存在的 Gradle 缓存中的反编译源码。先为 MC 1.21.1 创建一个 Forge 或 NeoForge Mod 项目并运行：
-
-```bash
-# NeoForge
-./gradlew genSources
-
-# Forge
-./gradlew genSources
-```
-
-然后执行文档生成：
+文档生成需要 Gradle 缓存中的反编译源码。只要你曾经构建过一个 NeoForge/Forge mod 项目（`./gradlew build`），源码就已经在缓存里了。
 
 ```bash
 npm run generate-docs
 ```
 
-生成器会自动搜索以下位置的源码：
+生成器会自动搜索以下位置：
 
 | Loader | Gradle 缓存路径 |
 |--------|------------------|
-| NeoForge | `~/.gradle/caches/neoformruntime/intermediate_results/` |
-| Forge | `~/.gradle/caches/forge_gradle/` |
+| NeoForge | `~/.gradle/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_*.zip` |
+| NeoForge sources JAR | `~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/` |
+| Forge | `~/.gradle/caches/forge_gradle/minecraft_user_repo/` |
+| Forge sources JAR | `~/.gradle/caches/modules-2/files-2.1/net.minecraftforge/forge/` |
 
 也可以手动指定源码路径：
 
@@ -138,7 +130,7 @@ npm run build
 
 MC 1.21.1 仍然使用混淆发布，但通过 Mojang 官方映射表 (Official Mappings) 反混淆后，源码即为人类可读的名称。Parchment 在此基础上补充了方法参数名。
 
-与 NeoForge 26.1+ 不同，1.21.1 的源码需要通过 `genSources` 反编译获取。
+只要你曾构建过 NeoForge/Forge mod 项目，反编译源码就已经在 Gradle 缓存中了。
 
 ## 技术栈
 
